@@ -134,7 +134,7 @@ export const faqData: Record<'nl' | 'en', FAQDataLanguage> = {
       }
     ],
     outroTitle: "Staat uw vraag er niet tussen?",
-    outroText: "VOVON Development denkt graag mee over vastgoedontwikkeling, gebiedsontwikkeling, energie, netcongestie en haalbaarheid. Neem contact op voor een eerste verkenning van uw locatie, initiatief of ontwikkelvraag.",
+    outroText: "VOVON denkt graag mee over uw energie aansluiting,  vastgoed opgave, gebiedsontwikkeling, netcongestie vraagstuk of haalbaarheid onderzoek. Neem contact op voor een eerste verkenning van uw locatie, initiatief of vraag.",
     contactBtn: "Direct contact opnemen"
   },
   en: {
@@ -250,7 +250,7 @@ export const faqData: Record<'nl' | 'en', FAQDataLanguage> = {
       }
     ],
     outroTitle: "Is your question not listed?",
-    outroText: "VOVON Development is happy to think along about real estate development, area development, energy, grid congestion and feasibility. Contact us for a first exploration of your location, initiative or development question.",
+    outroText: "VOVON is happy to think along about your energy connection, real estate challenge, area development, grid congestion issue, or feasibility study. Contact us for a first exploration of your location, initiative, or question.",
     contactBtn: "Get in touch directly"
   }
 };
