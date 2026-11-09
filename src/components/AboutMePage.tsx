@@ -80,9 +80,11 @@ export default function AboutMePage({ language }: AboutMePageProps) {
                 <div className="relative w-36 h-44 rounded-xl overflow-hidden shadow-md border-2 border-white ring-1 ring-slate-200/80 bg-slate-900 mb-3.5 group">
                   <img
                     src="https://www.image2url.com/r2/default/images/1788503359695-aefa0cc2-81e4-4916-9a4f-f341ea8f9d5f.png"
-                    alt="Patrick Vos - VOVON"
+                    alt="Ing. Patrick Vos — Oprichter & Directeur VOVON development B.V."
                     className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                     referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <h2 className="text-base font-bold text-slate-900">H.J. (Patrick) Vos</h2>

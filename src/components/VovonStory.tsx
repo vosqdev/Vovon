@@ -163,9 +163,11 @@ const VovonStory = ({ language }: VovonStoryProps) => {
             <div className="relative rounded-xl overflow-hidden shadow-2xl aspect-[4/3] bg-slate-200">
               <img
                 src="https://image2url.com/r2/default/images/1774706970301-eb9e8263-2b6a-407b-a700-13cdc2a1210d.jpg"
-                alt={t.imageAlt}
+                alt={t.imageAlt || "VOVON — Vastgoedontwikkeling en projectregie"}
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
+                loading="lazy"
+                decoding="async"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent" />
               <div className="absolute bottom-4 left-6 text-xs text-white/90 font-medium tracking-wider uppercase">

@@ -83,9 +83,11 @@ const About = ({ language }: AboutProps) => {
         <div className="absolute inset-0 z-0 pointer-events-none">
           <img
             src="https://image2url.com/r2/default/images/1774706970301-eb9e8263-2b6a-407b-a700-13cdc2a1210d.jpg"
-            alt="VOVON NetZero Achtergrond"
+            alt="VOVON NetZero & Duurzaam Energiesysteem"
             className="w-full h-full object-cover object-center"
             referrerPolicy="no-referrer"
+            loading="lazy"
+            decoding="async"
           />
           {/* 30% Filter Overlay */}
           <div className="absolute inset-0 bg-slate-950/30 backdrop-brightness-[0.45] backdrop-contrast-125" />
@@ -107,9 +109,11 @@ const About = ({ language }: AboutProps) => {
                 <div className="aspect-[4/5] sm:aspect-[3/4] lg:aspect-[4/5] rounded-xl overflow-hidden shadow-2xl border border-white/10 bg-slate-900">
                   <img
                     src="https://www.image2url.com/r2/default/images/1789662059300-6d3153a4-449f-4811-9193-7e9ac1bb6145.png"
-                    alt="Over VOVON - De weg naar NetZero"
+                    alt="Over VOVON — De weg naar NetZero, vastgoed en energie in balans"
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                     referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
               </div>

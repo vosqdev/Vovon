@@ -17,7 +17,7 @@ export const translations = {
     hero: {
       title: 'Connect. Organize.',
       subtitle: 'Innovate.',
-      description: 'The place where real estate and energy transition come together. VOVON bridges the gap between sustainable ambitions and practical realization.',
+      description: 'VOVON connects real estate development, area development, and energy spatial planning. Independent advisory, process direction, and tangible solutions for grid congestion, energy hubs, and BESS.',
       ctaPrimary: 'Get in Touch',
       ctaSecondary: 'Our Expertise',
     },
@@ -165,7 +165,7 @@ export const translations = {
       },
     },
     footer: {
-      description: 'Connecting Energy, Real Estate and Innovation. Building a sustainable future together.',
+      description: 'VOVON — Real estate development, area development and energy spatial planning. Activating energy, space and innovation. No real estate without energy, no area without vision.',
       navigation: 'Navigation',
       legal: 'Other',
       connect: 'Connect',
@@ -193,7 +193,7 @@ export const translations = {
     hero: {
       title: 'Verbinden. Organiseren.',
       subtitle: 'Vernieuwen.',
-      description: 'Dé plek waar vastgoed en energietransitie samenkomen. VOVON slaat de brug tussen duurzame ambities en praktische realisatie.',
+      description: 'VOVON verbindt vastgoedontwikkeling, gebiedsontwikkeling en energieplanologie. Onafhankelijk advies, procesregie en concrete oplossingen voor netcongestie, energiehubs en BESS.',
       ctaPrimary: 'Neem contact op',
       ctaSecondary: 'Onze Expertise',
     },
@@ -341,7 +341,7 @@ export const translations = {
       },
     },
     footer: {
-      description: 'Verbinden van Energie, Vastgoed en Innovatie. Samen bouwen aan een duurzame toekomst.',
+      description: 'VOVON — Vastgoedontwikkeling, gebiedsontwikkeling en energieplanologie. Activating energy, space and innovation. Zonder energie geen vastgoed en zonder visie geen gebied.',
       navigation: 'Navigatie',
       legal: 'Overige',
       connect: 'Verbinden',

@@ -1,21 +1,54 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Media collection for Central Media Library
+
+    // 1. Global Default-Deny: Block all unrecognized paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions for security and integrity
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // 2. Media Collection: Public read, authenticated and schema-validated write
     match /media/{mediaId} {
       allow read: if true;
-      allow write: if true;
+      allow create, update: if isSignedIn() 
+        && isValidId(mediaId)
+        && request.resource.data.url is string 
+        && request.resource.data.url.size() <= 2048
+        && request.resource.data.filename is string 
+        && request.resource.data.filename.size() <= 256
+        && (!('title' in request.resource.data) || (request.resource.data.title is string && request.resource.data.title.size() <= 256))
+        && (!('altText' in request.resource.data) || (request.resource.data.altText is string && request.resource.data.altText.size() <= 500));
+      allow delete: if isSignedIn();
     }
 
-    // Dynamic news and custom projects
+    // 3. News Collection: Public read, authenticated and schema-validated write
     match /news/{newsId} {
       allow read: if true;
-      allow write: if true;
+      allow create, update: if isSignedIn()
+        && isValidId(newsId)
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 300
+        && request.resource.data.type in ['news', 'article', 'insight']
+        && (!('lead' in request.resource.data) || (request.resource.data.lead is string && request.resource.data.lead.size() <= 2000))
+        && (!('image' in request.resource.data) || (request.resource.data.image is string && request.resource.data.image.size() <= 2048));
+      allow delete: if isSignedIn();
     }
 
+    // 4. Projects Collection: Public read, authenticated write
     match /projects/{projectId} {
       allow read: if true;
-      allow write: if true;
+      allow create, update: if isSignedIn() && isValidId(projectId);
+      allow delete: if isSignedIn();
     }
   }
 }

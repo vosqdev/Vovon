@@ -15,8 +15,10 @@ const Hero = ({ language }: HeroProps) => {
       <div className="absolute inset-0 z-0">
         <img
           src="https://www.image2url.com/r2/default/images/1788462929588-422d2608-f0f8-482e-a4b1-6a30e4298b99.png"
-          alt="VOVON Duurzaam Vastgoed & Energietransitie"
+          alt="VOVON — Vastgoedontwikkeling, gebiedsontwikkeling en energieplanologie"
           className="w-full h-full object-cover"
+          fetchPriority="high"
+          decoding="async"
         />
         <div className="absolute inset-0 bg-slate-900/50 mix-blend-multiply" />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-slate-900/40" />

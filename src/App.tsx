@@ -21,6 +21,7 @@ import Footer from './components/Footer';
 import CookieBanner from './components/CookieBanner';
 import CVPage from './components/CVPage';
 import AboutMePage from './components/AboutMePage';
+import SEO from './components/SEO';
 import { Language } from './translations';
 
 function ScrollHandler() {
@@ -65,6 +66,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollHandler />
+      <SEO language={language} />
       <div className="min-h-screen bg-white">
         <Navbar language={language} setLanguage={setLanguage} />
         <Routes>

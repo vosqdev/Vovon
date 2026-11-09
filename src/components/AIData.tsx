@@ -67,8 +67,10 @@ const AIData = ({ language }: AIDataProps) => {
             <div className="aspect-square rounded-2xl overflow-hidden border border-slate-700 shadow-2xl bg-slate-800/50 backdrop-blur-sm relative group">
               <img 
                 src="https://image2url.com/r2/default/images/1773485568786-ad452fe3-b05c-4b38-86b4-4d7cb83df5e0.png" 
-                alt="VOVON Innovation" 
+                alt="VOVON Datagedreven vastgoedontwikkeling en AI scenario-analyse" 
                 referrerPolicy="no-referrer"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent" />

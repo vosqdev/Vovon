@@ -560,8 +560,10 @@ export default function CVPage({ language }: CVPageProps) {
               <div className="w-36 h-36 rounded-2xl overflow-hidden shadow-md border-4 border-white relative z-10">
                 <img 
                   src="https://www.image2url.com/r2/default/images/1778272409083-db33f987-0a94-45f6-9667-4d00551c6598.png" 
-                  alt="Patrick Vos" 
+                  alt="Ing. Patrick Vos — Oprichter VOVON development B.V." 
                   className="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div className="absolute -bottom-2 -right-2 w-36 h-36 bg-vovon-100 rounded-2xl -z-0" />

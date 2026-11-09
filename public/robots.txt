@@ -1,0 +1,57 @@
+# robots.txt for VOVON (https://vovon.nl)
+# Production configuration for search engines, AI search assistants and GEO indexing
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Search Engines & Web Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# AI Search & Retrieval Crawlers (ChatGPT Search, Perplexity, Google Gemini / AI Overviews)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+# Bulk AI Training Scrapers (Disallow wholesale scraping for model pre-training while preserving search retrieval)
+User-agent: CCBot
+Disallow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Sitemap Location
+Sitemap: https://vovon.nl/sitemap.xml

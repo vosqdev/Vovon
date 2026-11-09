@@ -131,6 +131,31 @@ export const faqData: Record<'nl' | 'en', FAQDataLanguage> = {
         category: 'organisation',
         q: "Hoe neem ik contact op met VOVON?",
         a: "Neem contact op via de contactgegevens op deze website. Beschrijf kort de locatie, de vraag en de gewenste vervolgstap. VOVON kijkt graag mee hoe een idee, grondpositie of gebiedsopgave verder kan worden gebracht."
+      },
+      {
+        category: 'development',
+        q: "Hoe ontwikkel je een energiehub voor een bedrijventerrein?",
+        a: "Een energiehub verbindt lokale opwek (zoals zonnepanelen op daken), flexibel elektriciteitsverbruik, laadinfrastructuur en batterijopslag (BESS) achter één of meerdere aansluitingen.\n\nVOVON brengt bedrijven, grondeigenaren, netbeheerder en gemeente samen om kwartierdata te analyseren, gelijktijdigheid te benutten en via een energiehandels- of groepscontract gezamenlijk binnen de beschikbare netcapaciteit te blijven."
+      },
+      {
+        category: 'development',
+        q: "Wat zijn de mogelijkheden van een BESS (batterijopslag) bij vastgoedontwikkeling?",
+        a: "Een Battery Energy Storage System (BESS) vangt pieken in stroomvraag en teruglevering op.\n\nBij vastgoedontwikkeling maakt een BESS het mogelijk om nieuwbouw of transformatie toch aan te sluiten in congestiegebieden (peak shaving), zonne-energie lokaal te bufferen en in te spelen op dynamische nettarieven en onbalansmarkten, waardoor de totale businesscase verbetert."
+      },
+      {
+        category: 'development',
+        q: "Hoe beïnvloedt netcapaciteit de waarde en ontwikkelbaarheid van vastgoed?",
+        a: "Zonder gegarandeerde transportcapaciteit kan een vastgoedontwikkeling vertragen of stilvallen. Netcapaciteit is daarom een directe waardebepalende factor geworden voor grondposities en vastgoedobjecten.\n\nDoor netbewust te ontwerpen en flexibiliteit in te bouwen (bijvoorbeeld via WijkEMS en lokale buffers), voorkomt VOVON waardeafslag en herstelt de ontwikkelbaarheid van locaties."
+      },
+      {
+        category: 'development',
+        q: "Welke mogelijkheden bestaan er voor waterstof bij industriële gebiedsontwikkeling?",
+        a: "Waterstof kan een waardevolle rol spelen bij zware mobiliteit, industriële hoge-temperatuurprocessen en seizoensgebonden energieopslag op bedrijventerreinen waar het elektriciteitsnet ontoereikend is.\n\nVOVON onderzoekt in de vroege planfase of een koppeling tussen lokale hernieuwbare opwek, elektrolyse en industriële afname ruimtelijk en economisch haalbaar is."
+      },
+      {
+        category: 'development',
+        q: "Hoe dragen data en AI bij aan vastgoedbeslissingen?",
+        a: "VOVON combineert actuele marktenquêtes, energiedata (zoals kwartierprofielen en netcongestiekaarten) en AI-gestuurde scenariomodellen.\n\nHierdoor kunnen gemeenten, ontwikkelaars en beleggers sneller locatierisico's doorrekenen, residuele grondwaardes bepalen en vooraf toetsen of een energieconcept technisch en financieel haalbaar is."
       }
     ],
     outroTitle: "Staat uw vraag er niet tussen?",
@@ -247,6 +272,31 @@ export const faqData: Record<'nl' | 'en', FAQDataLanguage> = {
         category: 'organisation',
         q: "How do I contact VOVON?",
         a: "Contact us via the contact details on this website. Briefly describe the location, the question and the desired next step. VOVON is happy to look at how an idea, land position or area task can be brought further."
+      },
+      {
+        category: 'development',
+        q: "How do you develop an energy hub for a business park?",
+        a: "An energy hub links local generation (such as rooftop solar), flexible demand, EV charging, and battery storage (BESS) behind one or several connections.\n\nVOVON brings businesses, landowners, the grid operator, and the municipality together to analyze load profiles, exploit simultaneity, and stay within available grid capacity through shared contracts."
+      },
+      {
+        category: 'development',
+        q: "What are the opportunities of BESS (battery storage) in real estate development?",
+        a: "A Battery Energy Storage System (BESS) absorbs peaks in demand and supply.\n\nIn real estate development, a BESS allows new construction or transformation to connect in congestion zones (peak shaving), buffer solar energy locally, and capture dynamic grid tariffs and imbalance markets."
+      },
+      {
+        category: 'development',
+        q: "How does grid capacity affect real estate value and developability?",
+        a: "Without guaranteed grid capacity, real estate developments can stall. Grid capacity has directly become a key value driver for land positions and assets.\n\nBy designing grid-consciously with local flexibility (e.g., district EMS and buffers), VOVON protects asset value and secures project developability."
+      },
+      {
+        category: 'development',
+        q: "What are the possibilities for hydrogen in industrial area development?",
+        a: "Hydrogen plays an essential role for heavy mobility, high-temperature industrial heat, and seasonal energy storage where the electrical grid is constrained.\n\nVOVON examines whether linking local renewable generation, electrolysis, and industrial offtake is spatially and financially viable."
+      },
+      {
+        category: 'development',
+        q: "How do data and AI contribute to real estate decisions?",
+        a: "VOVON combines market intelligence, energy quarter-hour load profiles, grid congestion maps, and AI-driven scenario models.\n\nThis enables municipalities, developers, and investors to stress-test location risks, calculate residual land values, and validate feasibility ahead of commitments."
       }
     ],
     outroTitle: "Is your question not listed?",
