@@ -17,7 +17,7 @@ export const translations = {
     hero: {
       title: 'Connect. Organize.',
       subtitle: 'Innovate.',
-      description: 'VOVON connects real estate development, area development, and energy spatial planning. Independent advisory, process direction, and tangible solutions for grid congestion, energy hubs, and BESS.',
+      description: 'VOVON connects real estate, area development, and energy. Independent development, real estate advisory, process direction, and tangible solutions for grid congestion, energy hubs, and BESS.',
       ctaPrimary: 'Get in Touch',
       ctaSecondary: 'Our Expertise',
     },
@@ -45,8 +45,8 @@ export const translations = {
       ],
       insightEyebrow: 'Strategic Vision',
       insightTitle: 'Looking at real estate and energy differently',
-      insightText1: 'Better decisions start with insight. VOVON combines two decades of field experience with benchmark intelligence and analytical data models to make complex real estate and energy challenges visually clear and predictable.',
-      insightText2: 'We substantiate intuitive vision with hard facts, enabling public and private decision-makers to steer confidently on risks, feasibility, and long-term societal value.',
+      insightText1: 'Better decisions start with insight. VOVON combines two decades of practical experience with the right network to make complex real estate and energy challenges clear and predictable.',
+      insightText2: 'We substantiate intuition with facts, enabling us as well as public and private decision-makers to make well-considered choices with an eye for risks, feasibility, and long-term value.',
     },
     story: {
       label: 'Brand Origin',
@@ -193,7 +193,7 @@ export const translations = {
     hero: {
       title: 'Verbinden. Organiseren.',
       subtitle: 'Vernieuwen.',
-      description: 'VOVON verbindt vastgoedontwikkeling, gebiedsontwikkeling en energieplanologie. Onafhankelijk advies, procesregie en concrete oplossingen voor netcongestie, energiehubs en BESS.',
+      description: 'VOVON verbindt vastgoed, gebiedsontwikkeling en energie. Onafhankelijk ontwikkeling, vastgoedadvies, procesregie en concrete oplossingen voor netcongestie, energiehubs en BESS.',
       ctaPrimary: 'Neem contact op',
       ctaSecondary: 'Onze Expertise',
     },
@@ -221,8 +221,8 @@ export const translations = {
       ],
       insightEyebrow: 'Strategische Visie',
       insightTitle: 'Anders kijken naar vastgoed en energie',
-      insightText1: 'Betere beslissingen beginnen met inzicht. VOVON combineert twee decennia praktijkervaring met benchmarkinformatie en geavanceerde datamodellen om complexe vastgoed- en energievraagstukken visueel helder en voorspelbaar te maken.',
-      insightText2: 'Wij onderbouwen intuïtie met feiten, zodat publieke en private beslissers onderbouwde keuzes maken op basis van risico’s, haalbaarheid en langdurige maatschappelijke meerwaarde.',
+      insightText1: 'Betere beslissingen beginnen met inzicht. VOVON combineert twee decennia aan praktijkervaring met het juiste netwerk om complexe vastgoed- en energievraagstukken inzichtelijk en voorspelbaar te maken.',
+      insightText2: 'Wij onderbouwen intuïtie met feiten, zodat wij, maar ook publieke en private beslissers weloverwogen keuzes maken met oog voor risico’s, haalbaarheid en meerwaarde op lange termijn.',
     },
     story: {
       label: 'De Oorsprong',

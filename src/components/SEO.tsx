@@ -16,7 +16,7 @@ export default function SEO({ language = 'nl' }: SEOProps) {
     const pathname = location.pathname;
     let title = 'VOVON — Vastgoedontwikkeling, gebiedsontwikkeling en energieplanologie';
     let description =
-      'VOVON verbindt vastgoedontwikkeling, gebiedsontwikkeling en energieplanologie. Onafhankelijk advies, procesregie en oplossingen voor netcongestie, energiehubs en BESS. Activating energy, space and innovation.';
+      'VOVON verbindt vastgoed, gebiedsontwikkeling en energie. Onafhankelijk ontwikkeling, vastgoedadvies, procesregie en concrete oplossingen voor netcongestie, energiehubs en BESS. Activating energy, space and innovation.';
     let canonicalUrl = `${BASE_URL}${pathname === '/' ? '' : pathname}`;
     let schemaJson: object | null = null;
 
