@@ -86,7 +86,7 @@ export const translations = {
       subtitle: 'Independent advisory, process direction, and integrated spatial and energy development.',
       explore: 'Explore service',
       items: [
-        { title: 'Independent Advisory', description: 'Strategic and unbiased advisory grounded in deep market intelligence. We combine data-driven scenario analysis with practical expertise for resilient, feasible real estate and energy decisions.' },
+        { title: 'Independent Advisory', description: 'Strategic and independent advisory with market and area expertise. We combine data with practical insight for robust, feasible, and future-proof real estate and energy projects.' },
         { title: 'Project Development', description: 'Integral direction across the full real estate lifecycle. From initial feasibility and spatial design to permitting, construction, and operation, ensuring high spatial quality and sustained value.' },
         { title: 'Energy Transition & NetZero', description: 'Connecting real estate to smart energy solutions: local generation, BESS storage, private grids, and EV hubs. Resolving grid congestion and advancing the path toward NetZero 2050.' },
         { title: 'Interim Management', description: 'Immediate leadership and agility in program, project, and process management. Results-driven deployment to unlock stalled developments and reinforce multidisciplinary teams.' },
@@ -262,7 +262,7 @@ export const translations = {
       subtitle: 'Onafhankelijk advies, procesregie en integrale gebieds- en energieontwikkeling.',
       explore: 'Ontdek dienst',
       items: [
-        { title: 'Onafhankelijk Advies', description: 'Strategisch en onafhankelijk advies met diepe markt- en gebiedskennis. Wij combineren datagedreven analyses met praktijkinzicht voor robuuste, haalbare en toekomstbestendige vastgoed- en energiebesluiten.' },
+        { title: 'Onafhankelijk Advies', description: 'Strategisch en onafhankelijk advies met markt- en gebiedskennis. Wij combineren data met praktijkinzicht voor robuuste, haalbare en toekomstbestendige vastgoed- en energie projecten.' },
         { title: 'Projectontwikkeling', description: 'Integrale sturing over de volledige levenscyclus van vastgoed. Van initiatief en haalbaarheid tot vergunningen, bouw en exploitatie, met scherpe focus op ruimtelijke kwaliteit en uitvoerbaarheid.' },
         { title: 'Energietransitie & NetZero', description: 'Koppeling van vastgoed aan slimme energiesystemen: lokale opwekking, BESS batterijopslag, smart grids en laadinfra. Wij lossen netcongestie op en versnellen de route naar NetZero.' },
         { title: 'Interim Management', description: 'Directe versterking en daadkracht voor programma-, project- en procesmanagement. Praktisch, resultaatgericht en snel inzetbaar om vastgelopen dossiers vlot te trekken of ontwikkelteams te versterken.' },

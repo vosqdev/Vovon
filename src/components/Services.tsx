@@ -29,10 +29,10 @@ interface ServiceDetail {
 const serviceDetailsNL: Record<number, { focusPoints: string[]; deliverables: string[] }> = {
   0: {
     focusPoints: [
-      'Haalbaarheids- en locatieanalyses met benchmarkdata',
+      'Haalbaarheids- en locatieanalyses',
       'Onafhankelijke second opinions voor besturen en directies',
-      'Risico- en scenariomodellering bij complexe gebiedsopgaven',
-      'Substantiëring van investerings- en ontwikkelbesluiten'
+      'Risico- en scenariomodellering bij complexe opgaven',
+      'Due Diligence en investerings-ontwikkelbesluiten'
     ],
     deliverables: [
       'Strategisch adviesrapport & businesscase',
@@ -55,10 +55,11 @@ const serviceDetailsNL: Record<number, { focusPoints: string[]; deliverables: st
   },
   2: {
     focusPoints: [
-      'Koppeling van vastgoedontwikkeling aan NetZero 2050 doelstellingen',
-      'Inpassing van batterijopslagsystemen (BESS) en smart energy hubs',
-      'Aanpak van netcongestie via slimme energiesturing en lokale afstemming',
-      'Implementatie van duurzame laadinfrastructuur en mobiliteitshubs'
+      'Koppeling van vastgoedontwikkeling aan NetZero 2050',
+      'Optimaliseren (bestaande) energieaansluiting',
+      'Inpassing van smart energy hubs (opwek-opslag-distributie)',
+      'Aanpak van netcongestie via slimme sturing en afstemming',
+      'Implementatie van laadinfrastructuur en mobiliteitshubs'
     ],
     deliverables: [
       'Energieconcept & NetZero routekaart',
@@ -110,10 +111,10 @@ const serviceDetailsNL: Record<number, { focusPoints: string[]; deliverables: st
 const serviceDetailsEN: Record<number, { focusPoints: string[]; deliverables: string[] }> = {
   0: {
     focusPoints: [
-      'Feasibility and spatial site analyses backed by benchmark intelligence',
-      'Independent second opinions for executive boards and investors',
-      'Risk and scenario modeling for complex spatial challenges',
-      'Robust substantiation of development and capital decisions'
+      'Feasibility and site analyses',
+      'Independent second opinions for executive boards and management',
+      'Risk and scenario modeling for complex challenges',
+      'Due Diligence and investment & development decisions'
     ],
     deliverables: [
       'Strategic advisory dossier & business case',
@@ -136,10 +137,11 @@ const serviceDetailsEN: Record<number, { focusPoints: string[]; deliverables: st
   },
   2: {
     focusPoints: [
-      'Aligning property portfolios with NetZero 2050 ambitions',
-      'Integration of battery energy storage (BESS) and private energy hubs',
-      'Overcoming grid congestion via smart load balancing and microgrids',
-      'Rollout of sustainable EV charging infrastructure and mobility hubs'
+      'Connecting real estate development to NetZero 2050',
+      'Optimizing (existing) energy grid connections',
+      'Integration of smart energy hubs (generation-storage-distribution)',
+      'Tackling grid congestion via smart control and alignment',
+      'Implementation of EV charging infrastructure and mobility hubs'
     ],
     deliverables: [
       'Energy masterplan & NetZero roadmap',
