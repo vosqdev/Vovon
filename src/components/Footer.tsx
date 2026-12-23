@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Facebook, Twitter, Linkedin, Instagram } from 'lucide-react';
+import { Linkedin, Mail, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Language, translations } from '../translations';
 import { Logo } from './Logo';
@@ -23,9 +23,9 @@ const Footer = ({ language }: FooterProps) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           <div className="col-span-1 md:col-span-1">
-            <a href="#" className="mb-4 block">
+            <Link to="/" className="mb-4 block" aria-label="VOVON Home">
               <Logo className="h-8 w-auto text-white" />
-            </a>
+            </Link>
             <p className="text-sm text-slate-400 leading-relaxed">
               {t.description}
             </p>
@@ -46,29 +46,43 @@ const Footer = ({ language }: FooterProps) => {
           <div>
             <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">{t.legal}</h4>
             <ul className="space-y-2 text-sm">
-              <li><button onClick={() => setIsPrivacyModalOpen(true)} className="hover:text-vovon-400 transition-colors">{t.privacy}</button></li>
-              <li><button onClick={() => setIsDisclaimerModalOpen(true)} className="hover:text-vovon-400 transition-colors">{t.terms}</button></li>
-              <li><button onClick={() => setIsPrivacyModalOpen(true)} className="hover:text-vovon-400 transition-colors">{t.cookies}</button></li>
-              <li><button onClick={() => setIsTermsModalOpen(true)} className="hover:text-vovon-400 transition-colors">{t.generalTerms}</button></li>
+              <li><button onClick={() => setIsPrivacyModalOpen(true)} className="hover:text-vovon-400 transition-colors cursor-pointer">{t.privacy}</button></li>
+              <li><button onClick={() => setIsDisclaimerModalOpen(true)} className="hover:text-vovon-400 transition-colors cursor-pointer">{t.terms}</button></li>
+              <li><button onClick={() => setIsPrivacyModalOpen(true)} className="hover:text-vovon-400 transition-colors cursor-pointer">{t.cookies}</button></li>
+              <li><button onClick={() => setIsTermsModalOpen(true)} className="hover:text-vovon-400 transition-colors cursor-pointer">{t.generalTerms}</button></li>
             </ul>
           </div>
 
           <div>
             <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">{t.connect}</h4>
-            <div className="flex space-x-4">
-              <a href="https://www.linkedin.com/in/patrick-vos-49527726/" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-white transition-colors">
-                <Linkedin size={20} />
+            <div className="flex items-center space-x-3">
+              <a
+                href="https://www.linkedin.com/in/patrick-vos-49527726/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn Patrick Vos"
+                className="p-2.5 rounded-lg bg-slate-800/80 text-slate-300 hover:bg-vovon-600 hover:text-white transition-colors"
+              >
+                <Linkedin size={18} />
               </a>
-              <a href="#" className="text-slate-400 hover:text-white transition-colors">
-                <Twitter size={20} />
+              <a
+                href="mailto:info@vovon.nl"
+                aria-label="E-mail VOVON"
+                className="p-2.5 rounded-lg bg-slate-800/80 text-slate-300 hover:bg-vovon-600 hover:text-white transition-colors"
+              >
+                <Mail size={18} />
               </a>
-              <a href="#" className="text-slate-400 hover:text-white transition-colors">
-                <Facebook size={20} />
-              </a>
-              <a href="#" className="text-slate-400 hover:text-white transition-colors">
-                <Instagram size={20} />
+              <a
+                href="tel:+31611692001"
+                aria-label="Bel VOVON"
+                className="p-2.5 rounded-lg bg-slate-800/80 text-slate-300 hover:bg-vovon-600 hover:text-white transition-colors"
+              >
+                <Phone size={18} />
               </a>
             </div>
+            <p className="mt-4 text-xs text-slate-500">
+              KvK 42020414 · Elburg
+            </p>
           </div>
         </div>
         

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, Briefcase, Landmark, Zap, Building2, ArrowUpRight, Compass, MapPin } from 'lucide-react';
+import { Home, Briefcase, Landmark, Zap, Building2, ArrowUpRight, Compass, MapPin, MessageSquare } from 'lucide-react';
 import { FormattedProject } from '../utils/projectHelpers';
 
 interface ProjectPopupCardProps {
@@ -122,16 +122,44 @@ const ProjectPopupCard: React.FC<ProjectPopupCardProps> = ({
       </div>
 
       {/* Bottom CTA Row */}
-      <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-        {isGridMode && onFocusOnMap && (
+      <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
+        <div className="flex items-center gap-1">
+          {isGridMode && onFocusOnMap && (
+            <button
+              type="button"
+              onClick={() => onFocusOnMap(project)}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 py-1.5 px-2.5 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+            >
+              <MapPin className="w-3.5 h-3.5 text-vovon-600" />
+              <span>{language === 'nl' ? 'Op kaart' : 'On map'}</span>
+            </button>
+          )}
           <button
-            onClick={() => onFocusOnMap(project)}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 py-1.5 px-3 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+            type="button"
+            onClick={() => {
+              window.dispatchEvent(
+                new CustomEvent('vovon:contact-prefill', {
+                  detail: {
+                    topic:
+                      project.categoryKey === 'energie'
+                        ? 'netcongestie-energie'
+                        : 'vastgoed-gebied',
+                    note:
+                      language === 'nl'
+                        ? `Ik heb een vraag naar aanleiding van het referentieproject "${project.name}".`
+                        : `I have a question regarding the reference project "${project.name}".`,
+                  },
+                })
+              );
+              const el = document.getElementById('contact');
+              if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-vovon-600 py-1.5 px-2.5 rounded-lg hover:bg-vovon-50/70 transition-colors cursor-pointer"
           >
-            <MapPin className="w-3.5 h-3.5 text-vovon-600" />
-            <span>{language === 'nl' ? 'Toon op kaart' : 'View on map'}</span>
+            <MessageSquare className="w-3.5 h-3.5 text-vovon-600" />
+            <span>{language === 'nl' ? 'Vraag stellen' : 'Inquire'}</span>
           </button>
-        )}
+        </div>
 
         <a
           href={project.streetViewUrl}

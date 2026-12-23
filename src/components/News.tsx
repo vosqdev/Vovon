@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUpRight, Clock, Sparkles, Plus, X, UploadCloud, FileText } from 'lucide-react';
+import { useNavigate, useParams } from 'react-router-dom';
 import { collection, getDocs, setDoc, doc, query, orderBy } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import { Language, translations } from '../translations';
 import NewsModal from './NewsModal';
 import ImageUploader from './media/ImageUploader';
 import ResponsiveImage from './media/ResponsiveImage';
+import { getArticleSlug } from '../utils/newsSlugs';
 
 interface NewsProps {
   language: Language;
@@ -115,7 +117,7 @@ const dummyItems: NewsItem[] = [
     readTime: '1 min',
     title: 'Fijne zomer! (Vakantiesluiting 2026)',
     image: 'https://www.image2url.com/r2/default/images/1783491443749-d055237e-09ab-4ce4-affb-cbda8c4f3de0.png',
-    featured: true,
+    featured: false,
     lead: 'Gedurende de zomerperiode is ons kantoor tijdelijk gesloten van 27 juli t/m 14 augustus. Vanaf 17 augustus staan we weer vol energie voor u klaar.',
     content: [
       'Fijne zomer!',
@@ -228,10 +230,13 @@ const categoryConfig = {
 
 const News = ({ language }: NewsProps) => {
   const t = translations[language].news;
+  const navigate = useNavigate();
+  const { slug } = useParams<{ slug?: string }>();
   const [activeFilter, setActiveFilter] = useState<FilterType>('all');
   const [selectedItem, setSelectedItem] = useState<NewsItem | null>(null);
   const [items, setItems] = useState<NewsItem[]>(dummyItems);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
   // New Article Form State
   const [newTitle, setNewTitle] = useState('');
@@ -249,6 +254,32 @@ const News = ({ language }: NewsProps) => {
     fullUrl?: string;
   } | null>(null);
   const [isSavingArticle, setIsSavingArticle] = useState(false);
+
+  // Open article automatically when visiting a shareable /nieuws/:slug URL
+  useEffect(() => {
+    if (!slug) {
+      setSelectedItem(null);
+      return;
+    }
+    const matched = items.find(
+      (item) => getArticleSlug(item) === slug || item.id === slug
+    );
+    if (matched) {
+      setSelectedItem(matched);
+    }
+  }, [slug, items]);
+
+  const handleOpenArticle = (item: NewsItem) => {
+    setSelectedItem(item);
+    navigate(`/nieuws/${getArticleSlug(item)}`, { state: { preserveScroll: true } });
+  };
+
+  const handleCloseArticle = () => {
+    setSelectedItem(null);
+    if (slug) {
+      navigate('/', { replace: true, state: { preserveScroll: true } });
+    }
+  };
 
   // Load any newly added articles from Firestore
   useEffect(() => {
@@ -278,9 +309,14 @@ const News = ({ language }: NewsProps) => {
   const handleSaveArticle = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newTitle.trim() || !uploadedImage?.url) {
-      alert('Vul a.u.b. minimaal een titel in en upload een afbeelding.');
+      setFormError(
+        language === 'nl'
+          ? 'Vul a.u.b. minimaal een titel in en upload een afbeelding.'
+          : 'Please enter at least a title and upload an image.'
+      );
       return;
     }
+    setFormError(null);
 
     setIsSavingArticle(true);
     const newId = `news-${Date.now()}`;
@@ -409,7 +445,7 @@ const News = ({ language }: NewsProps) => {
               <div className="lg:col-span-7 xl:col-span-7 flex flex-col gap-6">
                 {/* Main Hero Card */}
                 <article
-                  onClick={() => setSelectedItem(featuredItem)}
+                  onClick={() => handleOpenArticle(featuredItem)}
                   className="group cursor-pointer flex flex-col bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-2xs hover:border-slate-300 transition-all duration-300"
                 >
                   {/* Visual Imagery */}
@@ -476,7 +512,7 @@ const News = ({ language }: NewsProps) => {
                     {leftSubItems.map((subItem) => (
                       <article
                         key={subItem.id}
-                        onClick={() => setSelectedItem(subItem)}
+                        onClick={() => handleOpenArticle(subItem)}
                         className="group cursor-pointer flex flex-col bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-2xs hover:border-slate-300 transition-all duration-300"
                       >
                         {/* Sub-Article Thumbnail */}
@@ -541,7 +577,7 @@ const News = ({ language }: NewsProps) => {
               {rightListItems.map((item, index) => (
                 <article
                   key={item.id}
-                  onClick={() => setSelectedItem(item)}
+                  onClick={() => handleOpenArticle(item)}
                   className={`group cursor-pointer flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-5 py-5 ${
                     index === 0 ? 'pt-4' : ''
                   } ${index === rightListItems.length - 1 ? 'pb-2' : ''}`}
@@ -731,10 +767,19 @@ const News = ({ language }: NewsProps) => {
                 />
               </div>
 
+              {formError && (
+                <p className="text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                  {formError}
+                </p>
+              )}
+
               <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
                 <button
                   type="button"
-                  onClick={() => setIsAddModalOpen(false)}
+                  onClick={() => {
+                    setFormError(null);
+                    setIsAddModalOpen(false);
+                  }}
                   className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl"
                 >
                   Annuleren
@@ -756,7 +801,7 @@ const News = ({ language }: NewsProps) => {
       {/* Full Content Modal */}
       <NewsModal
         isOpen={selectedItem !== null}
-        onClose={() => setSelectedItem(null)}
+        onClose={handleCloseArticle}
         item={selectedItem ? {
           ...selectedItem,
           type: categoryConfig[selectedItem.type]?.[language] || selectedItem.type

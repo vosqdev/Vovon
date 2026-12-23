@@ -21,13 +21,19 @@ import Footer from './components/Footer';
 import CookieBanner from './components/CookieBanner';
 import CVPage from './components/CVPage';
 import AboutMePage from './components/AboutMePage';
+import NotFound from './components/NotFound';
 import SEO from './components/SEO';
 import { Language } from './translations';
 
 function ScrollHandler() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, state } = useLocation();
 
   useEffect(() => {
+    // Keep current scroll position when opening/closing an article modal via /nieuws/:slug
+    if ((state as { preserveScroll?: boolean } | null)?.preserveScroll) {
+      return;
+    }
+
     if (hash) {
       setTimeout(() => {
         const id = hash.replace('#', '');
@@ -36,10 +42,10 @@ function ScrollHandler() {
           element.scrollIntoView({ behavior: 'smooth' });
         }
       }, 100);
-    } else {
+    } else if (!pathname.startsWith('/nieuws/')) {
       window.scrollTo(0, 0);
     }
-  }, [pathname, hash]);
+  }, [pathname, hash, state]);
 
   return null;
 }
@@ -61,7 +67,24 @@ function HomePage({ language }: { language: Language }) {
 }
 
 export default function App() {
-  const [language, setLanguage] = useState<Language>('nl');
+  const [language, setLanguage] = useState<Language>(() => {
+    try {
+      const saved = localStorage.getItem('vovon_lang');
+      if (saved === 'en' || saved === 'nl') return saved;
+    } catch {
+      // ignore storage errors
+    }
+    return 'nl';
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('vovon_lang', language);
+    } catch {
+      // ignore storage errors
+    }
+    document.documentElement.lang = language;
+  }, [language]);
 
   return (
     <BrowserRouter>
@@ -71,16 +94,18 @@ export default function App() {
         <Navbar language={language} setLanguage={setLanguage} />
         <Routes>
           <Route path="/" element={<HomePage language={language} />} />
+          <Route path="/nieuws/:slug" element={<HomePage language={language} />} />
           <Route path="/qa" element={<Navigate to="/faq" replace />} />
           <Route path="/faq" element={<FAQ language={language} />} />
           <Route path="/netbewust" element={<Navigate to="/" replace />} />
           <Route path="/over-mij" element={<AboutMePage language={language} />} />
           <Route path="/over-patrick" element={<Navigate to="/over-mij" replace />} />
           <Route path="/cv" element={<CVPage language={language} />} />
+          <Route path="*" element={<NotFound language={language} />} />
         </Routes>
         <Contact language={language} />
         <Footer language={language} />
-        <CookieBanner />
+        <CookieBanner language={language} />
       </div>
     </BrowserRouter>
   );

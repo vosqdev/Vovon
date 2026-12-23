@@ -146,6 +146,15 @@ export default function FAQ({ language }: FAQProps) {
               </p>
               <a
                 href="#contact"
+                onClick={() => {
+                  window.dispatchEvent(
+                    new CustomEvent('vovon:contact-prefill', {
+                      detail: {
+                        topic: activeCategory === 'development' ? 'netcongestie-energie' : 'algemeen',
+                      },
+                    })
+                  );
+                }}
                 className="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 bg-slate-900 hover:bg-vovon-600 text-white rounded-xl text-xs font-bold tracking-tight transition-colors shadow-xs"
               >
                 <MessageSquare className="w-3.5 h-3.5" />

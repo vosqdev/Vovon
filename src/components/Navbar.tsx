@@ -20,11 +20,8 @@ const Navbar = ({ language, setLanguage }: NavbarProps) => {
 
   const t = translations[language].nav;
   const location = useLocation();
-  const isNavPage = 
-    location.pathname === '/faq' || 
-    location.pathname === '/cv' ||
-    location.pathname === '/over-mij' ||
-    location.pathname === '/over-patrick';
+  const isNavPage =
+    location.pathname !== '/' && !location.pathname.startsWith('/nieuws/');
 
   useEffect(() => {
     const handleScroll = () => {

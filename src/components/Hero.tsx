@@ -6,22 +6,51 @@ interface HeroProps {
   language: Language;
 }
 
+const FESTIVE_BG = '/assets/aistudio/image_kerst_2026_b46206e5.jpeg';
+const REGULAR_BG =
+  'https://www.image2url.com/r2/default/images/1788462929588-422d2608-f0f8-482e-a4b1-6a30e4298b99.png';
+
+/**
+ * Automatically enables the festive holiday background between Dec 1 and Jan 6,
+ * then switches back to the standard VOVON visual from Jan 7 onwards.
+ */
+function isHolidaySeason(date: Date = new Date()): boolean {
+  const month = date.getMonth(); // 0 = Jan, 11 = Dec
+  const day = date.getDate();
+  return month === 11 || (month === 0 && day <= 6);
+}
+
 const Hero = ({ language }: HeroProps) => {
   const t = translations[language].hero;
+  const festive = isHolidaySeason();
 
   return (
     <section id="home" className="relative h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Image with Overlay */}
+      {/* Background Image with Automatic Seasonal Switch & Overlay */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/assets/aistudio/image_kerst_2026_b46206e5.jpeg"
-          alt="VOVON Development — Fijne Feestdagen, vol energie samen verder in 2027"
+          src={festive ? FESTIVE_BG : REGULAR_BG}
+          alt={
+            festive
+              ? 'VOVON Development — Fijne Feestdagen, vol energie samen verder in 2027'
+              : 'VOVON — Vastgoedontwikkeling, gebiedsontwikkeling en energieplanologie'
+          }
           className="w-full h-full object-cover object-center"
           fetchPriority="high"
           decoding="async"
         />
-        <div className="absolute inset-0 bg-slate-900/25 mix-blend-multiply" />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-slate-900/15 to-slate-900/30" />
+        <div
+          className={`absolute inset-0 mix-blend-multiply ${
+            festive ? 'bg-slate-900/25' : 'bg-slate-900/45'
+          }`}
+        />
+        <div
+          className={`absolute inset-0 bg-gradient-to-t ${
+            festive
+              ? 'from-slate-900/70 via-slate-900/15 to-slate-900/30'
+              : 'from-slate-900/85 via-slate-900/20 to-slate-900/40'
+          }`}
+        />
       </div>
 
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

@@ -3,30 +3,78 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://vovon.nl/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="nl" href="https://vovon.nl/" />
   </url>
   <url>
     <loc>https://vovon.nl/faq</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="nl" href="https://vovon.nl/faq" />
   </url>
   <url>
     <loc>https://vovon.nl/over-mij</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="nl" href="https://vovon.nl/over-mij" />
   </url>
   <url>
     <loc>https://vovon.nl/cv</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="nl" href="https://vovon.nl/cv" />
+  </url>
+  <url>
+    <loc>https://vovon.nl/nieuws/warmtetransitie-integraal-energiesysteem</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vovon.nl/nieuws/eerder-aanvragen-oktober-2026-tijdsblokkenschema</loc>
+    <lastmod>2026-08-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vovon.nl/nieuws/voorrang-op-het-stroomnet-netcapaciteit-woningbouw</loc>
+    <lastmod>2026-07-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vovon.nl/nieuws/quickscan-energievraag-capaciteitsbehoefte</loc>
+    <lastmod>2026-06-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vovon.nl/nieuws/netcongestie-gebiedsontwikkeling-woningbouw-systeembewust</loc>
+    <lastmod>2026-06-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vovon.nl/nieuws/samenwerken-aan-de-transities-systeembewust</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vovon.nl/nieuws/slimme-buurtenergie-lelystad-wijkems</loc>
+    <lastmod>2026-05-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vovon.nl/nieuws/oprichting-vovon-development</loc>
+    <lastmod>2026-05-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>

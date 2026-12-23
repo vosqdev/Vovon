@@ -209,7 +209,28 @@ const Services = ({ language }: ServicesProps) => {
     setSelectedServiceIndex(null);
   };
 
-  const handleDiscussService = (serviceTitle: string) => {
+  const handleDiscussService = (serviceTitle: string, index: number) => {
+    const topicByIndex = [
+      'onafhankelijk-advies',
+      'vastgoed-gebied',
+      'netcongestie-energie',
+      'interim-regie',
+      'interim-regie',
+      'vastgoed-gebied',
+    ] as const;
+
+    window.dispatchEvent(
+      new CustomEvent('vovon:contact-prefill', {
+        detail: {
+          topic: topicByIndex[index] || 'algemeen',
+          note:
+            language === 'nl'
+              ? `Graag bespreek ik een opgave rondom ${serviceTitle}.`
+              : `I would like to discuss a challenge regarding ${serviceTitle}.`,
+        },
+      })
+    );
+
     handleCloseDetail();
     setTimeout(() => {
       const element = document.getElementById('contact');
@@ -418,7 +439,7 @@ const Services = ({ language }: ServicesProps) => {
                     : 'Curious what VOVON can achieve for your organization?'}
                 </div>
                 <button
-                  onClick={() => handleDiscussService(services[selectedServiceIndex].title)}
+                  onClick={() => handleDiscussService(services[selectedServiceIndex].title, selectedServiceIndex)}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-slate-900 hover:bg-vovon-600 text-white rounded-xl text-xs font-bold tracking-tight transition-colors shadow-xs cursor-pointer"
                 >
                   <MessageSquare className="w-3.5 h-3.5" />

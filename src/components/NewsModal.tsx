@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Compass, Globe, Zap, Cpu, Battery, Users, Clock, CheckCircle2, Building2, ShieldAlert, FileText, ArrowRight, Scale, ListOrdered, AlertTriangle, Calendar, ExternalLink, Info, CheckCircle, AlertCircle, Sparkles, Flame, ThermometerSnowflake, Layers, Network, ArrowUpRight } from 'lucide-react';
+import { X, Compass, Globe, Zap, Cpu, Battery, Users, Clock, CheckCircle2, Building2, ShieldAlert, FileText, ArrowRight, Scale, ListOrdered, AlertTriangle, Calendar, ExternalLink, Info, CheckCircle, AlertCircle, Sparkles, Flame, ThermometerSnowflake, Layers, Network, ArrowUpRight, Link2, Check, Linkedin } from 'lucide-react';
+import { getArticleShareUrl } from '../utils/newsSlugs';
 
 interface NewsModalProps {
   isOpen: boolean;
@@ -17,7 +18,39 @@ interface NewsModalProps {
 }
 
 export default function NewsModal({ isOpen, onClose, item }: NewsModalProps) {
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!item) return null;
+
+  const shareUrl = getArticleShareUrl(item);
+  const linkedInShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Fallback for restricted clipboard contexts
+      const input = document.createElement('input');
+      input.value = shareUrl;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    }
+  };
 
   return (
     <AnimatePresence>
@@ -39,7 +72,8 @@ export default function NewsModal({ isOpen, onClose, item }: NewsModalProps) {
             <div className="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto pointer-events-auto flex flex-col relative">
               <button
                 onClick={onClose}
-                className="absolute top-4 right-4 z-10 bg-white/80 backdrop-blur p-2 rounded-full text-slate-500 hover:text-slate-900 hover:bg-white transition-colors"
+                aria-label="Sluiten"
+                className="absolute top-4 right-4 z-10 bg-white/85 backdrop-blur p-2 rounded-full text-slate-500 hover:text-slate-900 hover:bg-white transition-colors cursor-pointer"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -53,17 +87,49 @@ export default function NewsModal({ isOpen, onClose, item }: NewsModalProps) {
               </div>
 
               <div className="p-8 sm:p-12">
-                <div className="flex flex-wrap items-center gap-3 mb-6">
-                  <span className="bg-slate-100 px-3 py-1 text-sm font-bold text-slate-900 rounded-full">
-                    {item.type}
-                  </span>
-                  <span className="text-sm font-bold text-slate-500">{item.date}</span>
-                  {item.author && (
-                    <>
-                      <span className="text-slate-300">·</span>
-                      <span className="text-sm font-semibold text-slate-700">{item.author}</span>
-                    </>
-                  )}
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="bg-slate-100 px-3 py-1 text-sm font-bold text-slate-900 rounded-full">
+                      {item.type}
+                    </span>
+                    <span className="text-sm font-bold text-slate-500">{item.date}</span>
+                    {item.author && (
+                      <>
+                        <span className="text-slate-300">·</span>
+                        <span className="text-sm font-semibold text-slate-700">{item.author}</span>
+                      </>
+                    )}
+                  </div>
+
+                  {/* Share Actions */}
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleCopyLink}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition-colors cursor-pointer"
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          <span className="text-emerald-700">Link gekopieerd</span>
+                        </>
+                      ) : (
+                        <>
+                          <Link2 className="w-3.5 h-3.5 text-vovon-600" />
+                          <span>Kopieer link</span>
+                        </>
+                      )}
+                    </button>
+                    <a
+                      href={linkedInShareUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2] text-slate-700 transition-colors"
+                    >
+                      <Linkedin className="w-3.5 h-3.5" />
+                      <span>Deel</span>
+                    </a>
+                  </div>
                 </div>
                 
                 <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-8 leading-tight">

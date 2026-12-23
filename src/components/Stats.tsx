@@ -7,7 +7,7 @@ interface StatsProps {
   language: Language;
 }
 
-const AnimatedCounter = ({ value, duration = 2.5 }: { value: string; duration?: number }) => {
+const AnimatedCounter = ({ value, duration = 1.8 }: { value: string; duration?: number }) => {
   const [count, setCount] = useState(0);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
@@ -19,22 +19,26 @@ const AnimatedCounter = ({ value, duration = 2.5 }: { value: string; duration?: 
   const suffix = suffixMatch ? suffixMatch[0] : '';
 
   useEffect(() => {
-    if (isInView) {
-      let start = 0;
-      const end = targetNumber;
-      if (start === end) return;
+    if (!isInView || targetNumber <= 0) return;
 
-      const totalMilSecDur = duration * 1000;
-      const incrementTime = Math.max(16, (totalMilSecDur / end) * 0.9);
+    let animationFrameId: number;
+    const totalDuration = duration * 1000;
+    const startTime = performance.now();
 
-      const timer = setInterval(() => {
-        start += 1;
-        setCount(start);
-        if (start === end) clearInterval(timer);
-      }, incrementTime);
+    const animate = (currentTime: number) => {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / totalDuration, 1);
+      // Cubic ease-out for smooth finish
+      const easedProgress = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.round(easedProgress * targetNumber));
 
-      return () => clearInterval(timer);
-    }
+      if (progress < 1) {
+        animationFrameId = requestAnimationFrame(animate);
+      }
+    };
+
+    animationFrameId = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(animationFrameId);
   }, [targetNumber, duration, isInView]);
 
   return (

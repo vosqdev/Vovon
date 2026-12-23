@@ -2,9 +2,30 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap, useMapEvents } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
-import { Layers, Globe, Compass, LayoutGrid, Map as MapIcon, ChevronLeft, ChevronRight } from 'lucide-react';
+import {
+  Layers,
+  Globe,
+  Compass,
+  LayoutGrid,
+  Map as MapIcon,
+  ChevronLeft,
+  ChevronRight,
+  Search,
+  X,
+  Home,
+  Zap,
+  Building2,
+  Briefcase,
+  Landmark,
+} from 'lucide-react';
 import projectsData from '../data/projects.json';
-import { FormattedProject, formatProject, ProjectData, ProjectStatusFilterKey } from '../utils/projectHelpers';
+import {
+  CategoryFilterKey,
+  FormattedProject,
+  formatProject,
+  ProjectData,
+  ProjectStatusFilterKey,
+} from '../utils/projectHelpers';
 import ProjectPopupCard from './ProjectPopupCard';
 import ProjectGrid from './ProjectGrid';
 
@@ -263,12 +284,16 @@ const ProjectMap: React.FC<ProjectMapProps> = ({ selectedProject, language }) =>
   const [mapType, setMapType] = useState<'streets' | 'satellite'>('streets');
   const [viewMode, setViewMode] = useState<'map' | 'grid'>('map');
   const [activeFilter, setActiveFilter] = useState<ProjectStatusFilterKey>('all');
+  const [activeSector, setActiveSector] = useState<CategoryFilterKey>('all');
+  const [searchQuery, setSearchQuery] = useState('');
 
   // Switch to map view if a selected project is passed
   useEffect(() => {
     if (selectedProject) {
       setViewMode('map');
       setActiveFilter('all');
+      setActiveSector('all');
+      setSearchQuery('');
     }
   }, [selectedProject]);
 
@@ -277,22 +302,49 @@ const ProjectMap: React.FC<ProjectMapProps> = ({ selectedProject, language }) =>
     return (projectsData.projects as ProjectData[]).map((p) => formatProject(p, language));
   }, [language]);
 
-  // Filter projects by status (all, ongoing, completed)
-  const filteredProjects = useMemo(() => {
-    if (activeFilter === 'ongoing') {
-      return allFormattedProjects.filter((p) => !p.isCompleted);
-    }
-    if (activeFilter === 'completed') {
-      return allFormattedProjects.filter((p) => p.isCompleted);
-    }
-    return allFormattedProjects;
-  }, [allFormattedProjects, activeFilter]);
+  // Helper matching search query across name, summary, context, tags, and partners
+  const matchesSearch = (p: FormattedProject, query: string) => {
+    const q = query.trim().toLowerCase();
+    if (!q) return true;
+    const haystack = [
+      p.name,
+      p.summary,
+      p.opgave,
+      p.rol,
+      p.fase,
+      p.raw.project_context || '',
+      ...p.tags,
+      ...(p.raw.programma_items || []),
+      ...(p.raw.ambitie_items || []),
+      ...(p.raw.partners_items || []),
+    ]
+      .join(' ')
+      .toLowerCase();
+    return haystack.includes(q);
+  };
 
-  // Counts per filter status
+  // Projects matching search + status (for live sector counts)
+  const statusAndSearchFiltered = useMemo(() => {
+    return allFormattedProjects.filter((p) => {
+      if (activeFilter === 'ongoing' && p.isCompleted) return false;
+      if (activeFilter === 'completed' && !p.isCompleted) return false;
+      return matchesSearch(p, searchQuery);
+    });
+  }, [allFormattedProjects, activeFilter, searchQuery]);
+
+  // Final filtered projects (status + sector + search)
+  const filteredProjects = useMemo(() => {
+    if (activeSector === 'all') return statusAndSearchFiltered;
+    return statusAndSearchFiltered.filter((p) => p.categoryKey === activeSector);
+  }, [statusAndSearchFiltered, activeSector]);
+
+  // Counts per filter status (respecting active sector & search)
   const counts = useMemo(() => {
     let ongoingCount = 0;
     let completedCount = 0;
     allFormattedProjects.forEach((p) => {
+      if (activeSector !== 'all' && p.categoryKey !== activeSector) return;
+      if (!matchesSearch(p, searchQuery)) return;
       if (p.isCompleted) {
         completedCount++;
       } else {
@@ -300,11 +352,50 @@ const ProjectMap: React.FC<ProjectMapProps> = ({ selectedProject, language }) =>
       }
     });
     return {
-      all: allFormattedProjects.length,
+      all: ongoingCount + completedCount,
       ongoing: ongoingCount,
       completed: completedCount,
     };
-  }, [allFormattedProjects]);
+  }, [allFormattedProjects, activeSector, searchQuery]);
+
+  // Counts per sector (respecting active status & search)
+  const sectorCounts = useMemo(() => {
+    const result: Record<CategoryFilterKey, number> = {
+      all: statusAndSearchFiltered.length,
+      wonen: 0,
+      energie: 0,
+      gebied: 0,
+      commercieel: 0,
+      maatschappelijk: 0,
+    };
+    statusAndSearchFiltered.forEach((p) => {
+      if (result[p.categoryKey] !== undefined) {
+        result[p.categoryKey]++;
+      }
+    });
+    return result;
+  }, [statusAndSearchFiltered]);
+
+  const sectorOptions: {
+    key: CategoryFilterKey;
+    label: string;
+    icon?: React.ComponentType<{ className?: string }>;
+  }[] = [
+    { key: 'all', label: language === 'nl' ? 'Alle sectoren' : 'All sectors' },
+    { key: 'wonen', label: language === 'nl' ? 'Woningbouw' : 'Housing', icon: Home },
+    { key: 'energie', label: language === 'nl' ? 'Energie & BESS' : 'Energy & BESS', icon: Zap },
+    { key: 'gebied', label: language === 'nl' ? 'Gebiedsontwikkeling' : 'Area Dev', icon: Building2 },
+    { key: 'commercieel', label: language === 'nl' ? 'Commercieel' : 'Commercial', icon: Briefcase },
+    { key: 'maatschappelijk', label: language === 'nl' ? 'Maatschappelijk' : 'Social & Care', icon: Landmark },
+  ];
+
+  const hasActiveFilters = activeFilter !== 'all' || activeSector !== 'all' || searchQuery.trim() !== '';
+
+  const handleResetFilters = () => {
+    setActiveFilter('all');
+    setActiveSector('all');
+    setSearchQuery('');
+  };
 
   const filterOptions: {
     key: ProjectStatusFilterKey;
@@ -352,62 +443,140 @@ const ProjectMap: React.FC<ProjectMapProps> = ({ selectedProject, language }) =>
 
   return (
     <div className="w-full flex flex-col gap-6 mt-12">
-      {/* 1. Minimalist Top Control Bar: Status Filters (Alle projecten, Lopend/zoekgebied, Met planperiode) & View Switch */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-100">
-        
-        {/* Status Filter Chips */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
-          {filterOptions.map((opt) => {
-            const count = counts[opt.key];
-            const isActive = activeFilter === opt.key;
-            return (
-              <button
-                key={opt.key}
-                onClick={() => setActiveFilter(opt.key)}
-                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-tight transition-all duration-200 whitespace-nowrap cursor-pointer ${
-                  isActive
-                    ? 'bg-slate-900 text-white shadow-xs'
-                    : 'bg-slate-100/90 text-slate-600 hover:bg-slate-200/80 hover:text-slate-900'
-                }`}
-              >
-                {opt.icon && <span className="shrink-0">{opt.icon}</span>}
-                <span>{opt.label}</span>
-                <span
-                  className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
-                    isActive ? 'bg-slate-700 text-white' : 'bg-slate-200 text-slate-600'
+      {/* 1. Control Bar: Status Filters, View Switch, Sector Filters & Search */}
+      <div className="flex flex-col gap-3.5 pb-4 border-b border-slate-100">
+        {/* Row 1: Status Filters & View Switch */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          {/* Status Filter Chips */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+            {filterOptions.map((opt) => {
+              const count = counts[opt.key];
+              const isActive = activeFilter === opt.key;
+              return (
+                <button
+                  key={opt.key}
+                  onClick={() => setActiveFilter(opt.key)}
+                  className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-tight transition-all duration-200 whitespace-nowrap cursor-pointer ${
+                    isActive
+                      ? 'bg-slate-900 text-white shadow-xs'
+                      : 'bg-slate-100/90 text-slate-600 hover:bg-slate-200/80 hover:text-slate-900'
                   }`}
                 >
-                  {count}
-                </span>
-              </button>
-            );
-          })}
+                  {opt.icon && <span className="shrink-0">{opt.icon}</span>}
+                  <span>{opt.label}</span>
+                  <span
+                    className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
+                      isActive ? 'bg-slate-700 text-white' : 'bg-slate-200 text-slate-600'
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* View Mode Switch: Kaart | Projecten */}
+          <div className="flex items-center self-start sm:self-auto bg-slate-100 p-1 rounded-xl border border-slate-200/60 shadow-xs shrink-0">
+            <button
+              onClick={() => setViewMode('map')}
+              className={`inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all duration-200 cursor-pointer ${
+                viewMode === 'map'
+                  ? 'bg-white text-slate-900 shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <MapIcon className="w-3.5 h-3.5 text-vovon-600" />
+              <span>{language === 'nl' ? 'Kaart' : 'Map'}</span>
+            </button>
+            <button
+              onClick={() => setViewMode('grid')}
+              className={`inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all duration-200 cursor-pointer ${
+                viewMode === 'grid'
+                  ? 'bg-white text-slate-900 shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <LayoutGrid className="w-3.5 h-3.5 text-vovon-600" />
+              <span>{language === 'nl' ? 'Projecten' : 'Projects'}</span>
+            </button>
+          </div>
         </div>
 
-        {/* View Mode Switch: Kaart | Projecten */}
-        <div className="flex items-center self-start sm:self-auto bg-slate-100 p-1 rounded-xl border border-slate-200/60 shadow-xs shrink-0">
-          <button
-            onClick={() => setViewMode('map')}
-            className={`inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all duration-200 cursor-pointer ${
-              viewMode === 'map'
-                ? 'bg-white text-slate-900 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            <MapIcon className="w-3.5 h-3.5 text-vovon-600" />
-            <span>{language === 'nl' ? 'Kaart' : 'Map'}</span>
-          </button>
-          <button
-            onClick={() => setViewMode('grid')}
-            className={`inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all duration-200 cursor-pointer ${
-              viewMode === 'grid'
-                ? 'bg-white text-slate-900 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            <LayoutGrid className="w-3.5 h-3.5 text-vovon-600" />
-            <span>{language === 'nl' ? 'Projecten' : 'Projects'}</span>
-          </button>
+        {/* Row 2: Sector Filter Chips + Search Bar */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          {/* Sector Chips */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 scrollbar-none">
+            {sectorOptions.map((sector) => {
+              const SectorIcon = sector.icon;
+              const count = sectorCounts[sector.key];
+              const isActive = activeSector === sector.key;
+              return (
+                <button
+                  key={sector.key}
+                  onClick={() => setActiveSector(sector.key)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 whitespace-nowrap border cursor-pointer ${
+                    isActive
+                      ? 'bg-vovon-50 text-vovon-700 border-vovon-300 font-semibold shadow-2xs'
+                      : 'bg-white text-slate-600 border-slate-200/80 hover:border-slate-300 hover:text-slate-900'
+                  }`}
+                >
+                  {SectorIcon && (
+                    <SectorIcon
+                      className={`w-3.5 h-3.5 ${isActive ? 'text-vovon-600' : 'text-slate-400'}`}
+                    />
+                  )}
+                  <span>{sector.label}</span>
+                  <span
+                    className={`text-[10px] font-mono px-1.5 rounded-md ${
+                      isActive ? 'bg-vovon-100 text-vovon-800' : 'bg-slate-100 text-slate-500'
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Search Input & Reset */}
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="relative w-full sm:w-64 lg:w-72">
+              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={
+                  language === 'nl'
+                    ? 'Zoek op project, plaats of partner...'
+                    : 'Search project, city, or partner...'
+                }
+                aria-label={language === 'nl' ? 'Zoek projecten' : 'Search projects'}
+                className="w-full pl-8 pr-8 py-1.5 text-xs bg-white border border-slate-200/90 rounded-lg text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-vovon-500 focus:ring-2 focus:ring-vovon-500/15 transition-all"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label={language === 'nl' ? 'Wis zoekopdracht' : 'Clear search'}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={handleResetFilters}
+                className="px-2.5 py-1.5 text-xs font-semibold text-vovon-600 hover:text-vovon-700 hover:bg-vovon-50 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+              >
+                {language === 'nl' ? 'Reset' : 'Reset'}
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
